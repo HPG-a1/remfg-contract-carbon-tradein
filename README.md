@@ -6,7 +6,8 @@ manuscript submitted to *Annals of Operations Research*.
 **Authors** Hongpeng Wang, Jinkai Liang
 **Repository** <https://github.com/HPG-a1/remfg-contract-carbon-tradein>
 **Version** 1.0.0 (matches the second-revision submission, December 2026)
-**Licence** MIT for code, CC BY 4.0 for data and figures — see [LICENSE](LICENSE)
+**Licence** MIT for code, CC BY 4.0 for data and figures — see [LICENSE](LICENSE) and
+[DATA_LICENSE.md](DATA_LICENSE.md)
 
 This is a **modelling paper**, so there are no survey or firm-level data and no random
 draws anywhere: “data” here means the parameter set, the literature benchmark values that
