@@ -1,0 +1,3 @@
+# Numerical pipeline for the paper. The figure code is plain base R (`cairo`),
+# so nothing else needs to be installed for the Python side.
+numpy==2.3.5

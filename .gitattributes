@@ -1,0 +1,16 @@
+# Normalise line endings for code and documentation.
+* text=auto eol=lf
+
+# Generated data and figures are committed verbatim: never rewrite their bytes.
+*.csv -text
+*.pdf binary
+*.png binary
+*.docx binary
+*.zip binary
+
+# R and Python sources are text
+*.py text eol=lf
+*.R text eol=lf
+*.md text eol=lf
+*.sh text eol=lf
+*.ps1 text eol=crlf

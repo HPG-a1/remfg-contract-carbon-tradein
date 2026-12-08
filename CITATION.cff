@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code or the accompanying data, please cite the manuscript and this repository."
+title: "Replication package: Remanufacturing contracts under carbon trading and trade-in competition"
+abstract: >-
+  Numerical code, parameter set, figure and table source data, and reproduction commands
+  for a model of trade-in competition and information asymmetry in remanufacturing under a
+  carbon cap-and-trade regime, submitted to Annals of Operations Research.
+type: software
+authors:
+  - family-names: Wang
+    given-names: Hongpeng
+  - family-names: Liang
+    given-names: Jinkai
+version: 1.0.0
+date-released: "2026-12-08"
+repository-code: "https://github.com/HPG-a1/remfg-contract-carbon-tradein"
+url: "https://github.com/HPG-a1/remfg-contract-carbon-tradein"
+license: MIT
+keywords:
+  - remanufacturing
+  - reverse supply chain
+  - contract design
+  - adverse selection
+  - trade-in
+  - carbon trading
+  - operations research
