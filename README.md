@@ -9,6 +9,10 @@ manuscript submitted to *Annals of Operations Research*.
 **Licence** MIT for code, CC BY 4.0 for data and figures — see [LICENSE](LICENSE) and
 [DATA_LICENSE.md](DATA_LICENSE.md)
 
+*Chinese edition of this file: [README.zh-CN.md](README.zh-CN.md). The figures, the table
+inputs and all exports in this repository are in English, matching the submitted
+manuscript.*
+
 This is a **modelling paper**, so there are no survey or firm-level data and no random
 draws anywhere: “data” here means the parameter set, the literature benchmark values that
 are re-solved, and the code that turns them into every number in the manuscript. The
