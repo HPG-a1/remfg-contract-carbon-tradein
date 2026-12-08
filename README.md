@@ -30,7 +30,7 @@ in about eight seconds of compute.
 | `reproduce.py` | **Single entry point**: `all`, `scan`, `table N`, `fig N`. |
 | `render.R` | Figure driver: `Rscript render.R [all\|1..7]`. |
 | `figures.R`, `review_figures.R`, `figure7.R` | Figure code for Figs. 1–7 (base R graphics, `cairo` devices, no R packages). |
-| `inputs/` | Source data for Table 1 (literature comparison) and Table 3 (scenario parameters). |
+| `inputs/` | Source data for Table 1 (literature comparison) and Table 3 (scenario parameters), in the English form used in the submitted manuscript. |
 | `output/` | Every generated artefact, committed: 35 CSVs of figure/table source data and 7 figures as vector PDF + 360 dpi PNG. |
 | `verify_outputs.py` | Self-check: rebuilds everything in a scratch copy and compares it byte by byte with the committed `output/`. |
 
@@ -40,15 +40,17 @@ in about eight seconds of compute.
   submitted numbers). No other Python package is needed.
 * **R** ≥ 4.2 with the `cairo` graphics devices (tested with R 4.6.0 on Windows). Base R
   only — no CRAN packages.
-* **Fonts**: the figure code asks for a CJK font. Defaults are `Microsoft YaHei` on
-  Windows and `Noto Sans CJK SC` elsewhere; override with `AOR_PLOT_FONT`.
+* **Fonts**: the English figures use R's `sans` family. The Chinese variant
+  (`AOR_FIG_LANG=zh`) asks for `Microsoft YaHei` on Windows and `Noto Sans CJK SC`
+  elsewhere. Override either with `AOR_PLOT_FONT`.
 
 Optional environment variables:
 
 | Variable | Purpose |
 |---|---|
 | `RSCRIPT` | Full path to `Rscript` when it is not on `PATH`. |
-| `AOR_PLOT_FONT` | CJK font family for the figures. |
+| `AOR_FIG_LANG` | Figure language: `en` (default, the submitted manuscript) or `zh` (the Chinese draft). |
+| `AOR_PLOT_FONT` | Font family for the figures. |
 
 ## 3. Quick start
 
@@ -114,7 +116,20 @@ deleted, run step 2 first. Single figures can also be drawn directly with
 | Fig. 7 | Where the quantity distortion criterion holds, and where the literature benchmark applies | `python reproduce.py fig 7` | `distortion_regions.csv`, `source_domain_range.csv` |
 
 Figures are written as both `fig<N>.pdf` (vector, for typesetting) and `fig<N>.png`
-(360 dpi). Tables are UTF-8 CSV with a BOM so that Excel opens the Chinese headers.
+(360 dpi). Tables are UTF-8 CSV.
+
+### Figure language
+
+Every axis label, legend entry and panel title goes through one `tr()` helper, so the
+same drawing code produces both language editions:
+
+```sh
+python reproduce.py all                      # English labels (default, submitted version)
+AOR_FIG_LANG=zh python reproduce.py all      # Chinese labels (Chinese draft)
+```
+
+The committed figures are the English ones. The Chinese variants are used in the Chinese
+draft of the manuscript and are regenerated on demand; they are not stored twice.
 
 ## 6. The four procurement regimes
 

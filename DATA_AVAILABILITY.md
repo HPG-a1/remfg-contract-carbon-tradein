@@ -4,11 +4,15 @@ Copy-ready text for the manuscript, plus what each element of the statement refe
 this repository. The full package is at
 <https://github.com/HPG-a1/remfg-contract-carbon-tradein>.
 
+Everything in the repository — figures, table exports and their source data — is in
+**English**, matching the submitted manuscript. A Chinese edition of the figures can be
+regenerated from the same code with `AOR_FIG_LANG=zh`; see §5.
+
 ---
 
 ## 1. Statement for *Annals of Operations Research*
 
-### English
+### English — this is the text used in the submission
 
 > **Data and code availability.** This is an analytical modelling study and uses no
 > proprietary, personal or firm-level data. All numerical results in the paper are
@@ -22,7 +26,7 @@ this repository. The full package is at
 > exhibits from a clean checkout takes under a minute on a standard laptop. Analytical
 > derivations are provided in Appendices A and B.
 
-### 中文
+### 中文版本 — 供中文稿使用，不随英文稿提交
 
 > **数据与代码可用性。** 本研究为解析建模，不使用任何专有数据、个人数据或企业微观数据。
 > 正文全部数值结果均由表3列出的参数集与 Kumar 和 Venkataraman（2026）表5的公开基准生成，
@@ -63,3 +67,17 @@ python verify_outputs.py --no-figures   # tables only, ~7 s, no R needed
 The repository is the primary artefact. For a DOI-stamped archive, archive a release tag
 at Zenodo (or an equivalent service) and cite the DOI in place of the URL above; the
 repository has no dependency on that step, so the statement stays valid either way.
+
+## 5. Language of the exhibits
+
+The manuscript is submitted in English, so the committed figures, tables and source data
+are in English. Every axis label, legend entry and panel title in the figure code is routed
+through one helper, which keeps the Chinese edition reproducible without storing it twice:
+
+```sh
+python reproduce.py all                      # English (default)
+AOR_FIG_LANG=zh python reproduce.py all      # Chinese labels
+```
+
+Only the labels change; the numbers, the source CSVs and the drawing are identical, so the
+two editions document the same results.

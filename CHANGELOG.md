@@ -14,6 +14,9 @@ Contents: the four-regime solver (`model.py`), the numerical experiments
 Added for the repository release, relative to the supplementary archive supplied with
 the second revision:
 
+* English editions of the seven figures and of the Table 1 / Table 3 inputs, matching the
+  English submission; `AOR_FIG_LANG=zh` regenerates the Chinese labels from the same code,
+  and only labels change between the two editions;
 * the canonical regime names `full` / `separating` / `pooling` / `high_only`, with
   `menu` and `pool` kept as aliases so the existing pipeline is unchanged;
 * `python model.py`, which prints the four-regime comparison of Table 4;

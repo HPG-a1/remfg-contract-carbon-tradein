@@ -23,7 +23,7 @@
 | `reproduce.py` | **统一入口**：`all`、`scan`、`table N`、`fig N`。 |
 | `render.R` | 图形驱动：`Rscript render.R [all\|1..7]`。 |
 | `figures.R`、`review_figures.R`、`figure7.R` | 图1—图7 的绘图代码（基础 R 图形，`cairo` 设备，无第三方 R 包）。 |
-| `inputs/` | 表1（文献对照）与表3（情景参数）的输入数据。 |
+| `inputs/` | 表1（文献对照）与表3（情景参数）的输入数据，已按英文投稿稿统一为英文表述。 |
 | `output/` | 已随仓库提交的全部生成物：35 个图表源数据 CSV，7 张图各配矢量 PDF 与 360 dpi PNG。 |
 | `verify_outputs.py` | 自检：在临时目录重建全部结果，并与已提交的 `output/` 逐字节比对。 |
 
@@ -31,10 +31,11 @@
 
 * **Python** ≥ 3.11，NumPy 2.x（提交结果使用 `numpy==2.3.5`），无其他 Python 依赖。
 * **R** ≥ 4.2，需带 `cairo` 设备（在 Windows 上以 R 4.6.0 验证）。只用基础 R，无需任何 R 包。
-* **字体**：绘图默认 Windows 用 `Microsoft YaHei`，其他系统用 `Noto Sans CJK SC`，可用
-  环境变量 `AOR_PLOT_FONT` 指定。
+* **字体**：英文图用 R 的 `sans` 字族；中文图（`AOR_FIG_LANG=zh`）在 Windows 用
+  `Microsoft YaHei`，其他系统用 `Noto Sans CJK SC`。两者均可用 `AOR_PLOT_FONT` 覆盖。
 
-可选环境变量：`RSCRIPT`（`Rscript` 不在 PATH 时给出完整路径）、`AOR_PLOT_FONT`（中文字体）。
+可选环境变量：`RSCRIPT`（`Rscript` 不在 PATH 时给出完整路径）、`AOR_FIG_LANG`（图语言，
+`en` 为默认，即投稿稿；`zh` 为中文稿）、`AOR_PLOT_FONT`（字体）。
 
 ## 三、快速开始
 
@@ -81,9 +82,20 @@ python reproduce.py all
 | 6 | 离散及连续分布，`python reproduce.py table 6` | 合同执行成本，`python reproduce.py fig 6` |
 | 7 | — | 扭曲判据与文献参数域，`python reproduce.py fig 7` |
 
-表1、表3 是输入说明或文献对照，来自 `inputs/`；其他表由未舍入结果导出。表格为 UTF-8 CSV
-（带 BOM，便于 Excel 打开中文表头），图形同时提供矢量 PDF 和 360 dpi PNG。图6的 K 使用
-元/标准化市场，根为元/吨。
+表1、表3 是输入说明或文献对照，来自 `inputs/`；其他表由未舍入结果导出。表格为 UTF-8 CSV，
+图形同时提供矢量 PDF 和 360 dpi PNG。图6的 K 使用元/标准化市场，根为元/吨。
+
+### 图的语言
+
+坐标轴、图例和面板标题都经过同一个 `tr()` 辅助函数，因此同一套绘图代码可产出两种版本：
+
+```sh
+python reproduce.py all                      # 英文标注（默认，与投稿稿一致）
+AOR_FIG_LANG=zh python reproduce.py all      # 中文标注（中文稿使用）
+```
+
+仓库中已提交的是英文版图；中文版按需生成，不重复存放。Windows 上设置环境变量写作
+`$env:AOR_FIG_LANG='zh'`。
 
 ## 六、四种采购安排
 
